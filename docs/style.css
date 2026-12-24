@@ -48,7 +48,7 @@ pre{overflow-x:auto;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;margin:0
 .head{display:grid;grid-template-columns:minmax(0,1fr) 110px 76px;gap:14px;font-size:14px;color:var(--soft);padding:0 12px 8px 46px;line-height:1.25;align-items:end}
 .head span:last-child{text-align:right}
 #list{list-style:none;margin:0 0 16px;padding:0;border-top:1px solid var(--line)}
-#list li{display:flex}
+#list li{display:flex;margin:0}
 #list button{display:grid;grid-template-columns:24px minmax(0,1fr) 110px 76px;gap:0 14px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 12px 10px 8px;line-height:1.35}
 #list button[aria-pressed=true]{background:var(--wash);box-shadow:inset 4px 0 var(--rule)}
 #list .no{color:var(--soft);text-align:right;font-variant-numeric:tabular-nums}
