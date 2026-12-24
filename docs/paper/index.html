@@ -9,9 +9,9 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Which fading web pages should an editor review first?">
 <meta property="og:description" content="Six monthly tests on real search data. A simple rule was right for 80% to 98% of its top 50 pages, and a machine learning model did not beat it.">
-<meta property="og:image" content="https://lara-taan.github.io/pagetriage/images/banner.png">
-<meta property="og:url" content="https://lara-taan.github.io/pagetriage/paper/">
-<link rel="canonical" href="https://lara-taan.github.io/pagetriage/paper/">
+<meta property="og:image" content="https://lara-taan.github.io/page-triage/images/banner.png">
+<meta property="og:url" content="https://lara-taan.github.io/page-triage/paper/">
+<link rel="canonical" href="https://lara-taan.github.io/page-triage/paper/">
 <link rel="icon" href="../images/icon.svg">
 <style>
 @font-face{font-family:"Plex Sans";font-weight:400;font-display:swap;src:url(../fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
@@ -92,7 +92,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
 </head>
 <body>
 <header>
-<div class="brand"><a class="logo" href="../"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2h14v3H1zM1 6.5h9v3H1zM1 11h5v3H1z"/></svg>PageTriage</a><span><a href="../">Try the tool</a><a href="https://github.com/lara-taan/pagetriage">Code</a></span></div>
+<div class="brand"><a class="logo" href="../"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2h14v3H1zM1 6.5h9v3H1zM1 11h5v3H1z"/></svg>PageTriage</a><span><a href="../">Try the tool</a><a href="https://github.com/lara-taan/page-triage">Code</a></span></div>
 <div class="in">
  <div>
   <h1>Which fading web pages should an editor review first?</h1>
@@ -103,7 +103,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
   <figcaption id="sqcap"><b>Each square is one of the 50 pages on that month's list.</b> Filled means it was still down a month later.</figcaption>
   <div class="pick" role="group" aria-label="Choose a list"></div>
   <div class="months" aria-live="polite"></div>
-  <noscript><p>The charts need JavaScript. All numbers are also in <a href="https://github.com/lara-taan/pagetriage/blob/main/results/backtest.json">the results file</a>.</p></noscript>
+  <noscript><p>The charts need JavaScript. All numbers are also in <a href="https://github.com/lara-taan/page-triage/blob/main/results/backtest.json">the results file</a>.</p></noscript>
  </figure>
 </div></header>
 
@@ -287,13 +287,13 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
 
 <section id="repro">
 <h2>7. Reproducibility</h2>
-<p>All the code is in <a href="https://github.com/lara-taan/pagetriage">the PageTriage repository</a>. The dataset is free but needs an access request on <a href="https://huggingface.co/datasets/FlyRank/internship-warehouse">Hugging Face</a>, so I share the code and the totals, not the data.</p>
+<p>All the code is in <a href="https://github.com/lara-taan/page-triage">the PageTriage repository</a>. The dataset is free but needs an access request on <a href="https://huggingface.co/datasets/FlyRank/internship-warehouse">Hugging Face</a>, so I share the code and the totals, not the data.</p>
 <ul>
-<li><a href="https://github.com/lara-taan/pagetriage/blob/main/src/pagetriage/playbook.py">The rule</a> and <a href="https://github.com/lara-taan/pagetriage/blob/main/src/pagetriage/backtest.py">the six monthly tests</a>, with the model, the easy test and the planted leak</li>
-<li><a href="https://github.com/lara-taan/pagetriage/blob/main/results/backtest.json">Results file</a> with the numbers from the tests</li>
+<li><a href="https://github.com/lara-taan/page-triage/blob/main/src/pagetriage/playbook.py">The rule</a> and <a href="https://github.com/lara-taan/page-triage/blob/main/src/pagetriage/backtest.py">the six monthly tests</a>, with the model, the easy test and the planted leak</li>
+<li><a href="https://github.com/lara-taan/page-triage/blob/main/results/backtest.json">Results file</a> with the numbers from the tests</li>
 </ul>
-<pre><code>git clone https://github.com/lara-taan/pagetriage
-cd pagetriage
+<pre><code>git clone https://github.com/lara-taan/page-triage
+cd page-triage
 pip install -e ".[research]"
 export HF_TOKEN=your_read_token
 pagetriage backtest</code></pre>

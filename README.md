@@ -3,15 +3,15 @@
 </p>
 
 <p align="center">
-  <a href="https://lara-taan.github.io/pagetriage/"><b>Live demo</b></a>
+  <a href="https://lara-taan.github.io/page-triage/"><b>Live demo</b></a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
-  <a href="https://lara-taan.github.io/pagetriage/paper/"><b>Research paper</b></a>
+  <a href="https://lara-taan.github.io/page-triage/paper/"><b>Research paper</b></a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
   <a href="#installation"><b>Installation</b></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/lara-taan/pagetriage/actions/workflows/tests.yml"><img src="https://github.com/lara-taan/pagetriage/actions/workflows/tests.yml/badge.svg" alt="Test status"></a>
+  <a href="https://github.com/lara-taan/page-triage/actions/workflows/tests.yml"><img src="https://github.com/lara-taan/page-triage/actions/workflows/tests.yml/badge.svg" alt="Test status"></a>
   <img src="docs/images/badges/python.svg" alt="Python 3.11 or newer">
   <a href="LICENSE"><img src="docs/images/badges/license.svg" alt="MIT license"></a>
 </p>
@@ -38,10 +38,10 @@ The ranking comes from an experiment on real search data: a random forest, a tra
 ## The application
 
 <p align="center">
-  <a href="https://lara-taan.github.io/pagetriage/"><img src="docs/images/demo.gif" width="900" alt="Screen recording of the web app: selecting pages in the ranked list shows their daily clicks, category and first check, then the list is filtered by website"></a>
+  <a href="https://lara-taan.github.io/page-triage/"><img src="docs/images/demo.gif" width="900" alt="Screen recording of the web app: selecting pages in the ranked list shows their daily clicks, category and first check, then the list is filtered by website"></a>
 </p>
 
-Set a review budget, filter by website, inspect a page's daily clicks and export the list. The [demo](https://lara-taan.github.io/pagetriage/) opens with fictional websites and also accepts your own CSV, which is processed in the browser and never uploaded.
+Set a review budget, filter by website, inspect a page's daily clicks and export the list. The [demo](https://lara-taan.github.io/page-triage/) opens with fictional websites and also accepts your own CSV, which is processed in the browser and never uploaded.
 
 ## Architecture
 
@@ -134,8 +134,8 @@ Full output: [`results/backtest.json`](results/backtest.json)
 Requires Python 3.11 or newer.
 
 ```bash
-git clone https://github.com/lara-taan/pagetriage
-cd pagetriage
+git clone https://github.com/lara-taan/page-triage
+cd page-triage
 pip install -e .
 
 pagetriage sample --out sample.csv      # generate fictional data
