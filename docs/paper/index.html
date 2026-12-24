@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which fading web pages should an editor review first?</title>
+<meta name="description" content="A research paper by Lara Taan. In six monthly tests on real search data, 80% to 98% of the 50 pages picked by a simple rule were still down a month later. A machine learning model did not beat it.">
+<meta name="author" content="Lara Taan">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Which fading web pages should an editor review first?">
+<meta property="og:description" content="Six monthly tests on real search data. A simple rule was right for 80% to 98% of its top 50 pages, and a machine learning model did not beat it.">
+<meta property="og:image" content="https://lara-taan.github.io/pagetriage/images/banner.png">
+<meta property="og:url" content="https://lara-taan.github.io/pagetriage/paper/">
+<link rel="canonical" href="https://lara-taan.github.io/pagetriage/paper/">
+<link rel="icon" href="../images/icon.svg">
+<style>
+@font-face{font-family:"Plex Sans";font-weight:400;font-display:swap;src:url(../fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex Sans";font-weight:600;font-display:swap;src:url(../fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex Serif";font-weight:400;font-display:swap;src:url(../fonts/ibm-plex-serif-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex Serif";font-weight:400;font-style:italic;font-display:swap;src:url(../fonts/ibm-plex-serif-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Plex Serif";font-weight:600;font-display:swap;src:url(../fonts/ibm-plex-serif-latin-600-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;
+ --bg:light-dark(#fff,#111418);--ink:light-dark(#191919,#ececec);--soft:light-dark(#5b5f66,#a5a9b0);--line:light-dark(#dfe2e6,#30353c);
+ --link:light-dark(#1b64be,#84b9f3);--wash:light-dark(#eef4fc,#182233);--band:light-dark(#0f4a96,#0c3a77);
+ --rule:light-dark(#257de0,#338ced);--model:light-dark(#f47230,#e76624);--late:light-dark(#00b894,#00a888);--most:light-dark(#8a8a8a,#8f949b)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Plex Serif",Georgia,serif;overflow-x:clip}
+h1,h2,h3,figcaption,table,button,label,nav,.by,.sans{font-family:"Plex Sans",system-ui,sans-serif}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--rule);outline-offset:3px;border-radius:2px}
+h1,h2,h3{line-height:1.15;text-wrap:balance}
+header{background:var(--band);color:#fff;padding:10px max(5vw,20px) clamp(28px,4.5vw,64px)}
+.brand{max-width:1180px;margin:0 auto clamp(20px,3vw,40px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 28px;font:17px "Plex Sans",system-ui,sans-serif}
+.brand a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}.brand a:hover{text-decoration:underline}.brand span{display:flex;gap:24px}
+.brand .logo{font-weight:600;font-size:22px;gap:11px}.brand svg{width:24px;fill:#fff}
+header .in{max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center}
+h1{font-size:clamp(33px,4.1vw,52px);line-height:1.06;letter-spacing:-.015em;margin:0 0 20px}
+header p{margin:0 0 14px}header a{color:#fff}
+.by{font-size:16px;line-height:1.5}
+header :focus-visible{outline-color:#fff}
+#squares{margin:0}
+#squares figcaption{font-size:16px;line-height:1.45;margin-bottom:14px}
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.pick button{font-size:15px;min-height:44px;padding:0 14px;border-radius:4px;border:1px solid #ffffff80;background:none;color:#fff;cursor:pointer}
+.pick button:hover{background:#ffffff1f}.pick button[aria-pressed=true]{background:#fff;color:#0f4a96;border-color:#fff;font-weight:600}
+.months{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.8vw,24px);font-family:"Plex Sans",system-ui,sans-serif;font-size:14px;line-height:1.35}
+.months svg{display:block;width:100%;height:auto;margin:6px 0 8px}
+.months b{display:block;font-size:20px;line-height:1.2}
+main{max-width:min(1180px,90vw);margin:auto;display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(32px,5vw,72px)}
+nav{position:sticky;top:0;align-self:start;padding-top:60px;font-size:15px;line-height:1.35}
+nav a{display:block;padding:7px 0;color:var(--soft);text-decoration:none}nav a:hover{color:var(--ink);text-decoration:underline}
+article{max-width:760px;padding:52px 0 80px}
+section{margin-bottom:60px}
+h2{font-size:29px;margin:0 0 18px;letter-spacing:-.01em}h3{font-size:19px;margin:34px 0 8px}
+p,ul,ol{margin:0 0 16px}article>section>p,article>section>ul{max-width:68ch}
+li{margin-bottom:8px}
+#abstract p{font-size:20px;line-height:1.55}
+.def{background:var(--wash);padding:18px 22px;border-radius:6px;margin:0 0 20px}
+figure{margin:32px 0}
+figure>.title{font:600 18px/1.35 "Plex Sans",system-ui,sans-serif;margin:0 0 4px}
+figure>.sub{font:15px/1.45 "Plex Sans",system-ui,sans-serif;color:var(--soft);margin:0 0 14px}
+article figcaption{font-size:15.5px;line-height:1.5;margin-top:12px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font:15px "Plex Sans",system-ui,sans-serif;margin-bottom:6px}
+.legend i{display:inline-block;width:20px;height:0;border-top:3px solid;vertical-align:middle;margin-right:7px}
+.plot{position:relative}.plot svg{display:block;width:100%}
+svg text{font-family:"Plex Sans",system-ui,sans-serif;fill:var(--soft);font-size:14px}
+#tip{position:absolute;top:0;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:6px;box-shadow:0 4px 16px #0003;padding:10px 12px;font:14px/1.5 "Plex Sans",system-ui,sans-serif;white-space:nowrap}
+#tip[hidden]{display:none}#tip i{display:inline-block;width:14px;border-top:3px solid;vertical-align:middle;margin-right:7px}
+.scroll{overflow-x:auto;margin:20px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.4}
+caption{text-align:left;font-weight:600;font-size:17px;padding-bottom:8px}
+th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}
+thead th{color:var(--soft);font-weight:400;vertical-align:bottom}tbody th{font-weight:600}
+.n{text-align:right;font-variant-numeric:tabular-nums}.n:last-child{padding-right:0}
+tr.me{background:var(--wash)}
+details{font:15px "Plex Sans",system-ui,sans-serif;margin-top:10px}summary{cursor:pointer;color:var(--link);min-height:32px}
+.try{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px;margin-top:14px}
+.try label{font-size:15px}.try input{width:100%;height:32px;accent-color:var(--rule);display:block}
+#verdict{font:17px/1.5 "Plex Sans",system-ui,sans-serif;margin:12px 0 0;min-height:3em}
+pre{overflow-x:auto;background:var(--wash);padding:16px 18px;border-radius:6px;font-size:14px;line-height:1.6}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+#credit{border-top:3px solid var(--rule);padding-top:26px}
+@media(max-width:920px){header .in{grid-template-columns:minmax(0,1fr)}main{display:block;max-width:none;padding:0 max(5vw,20px)}article{margin:auto;padding-top:36px}
+ nav{position:static;display:flex;gap:0 20px;overflow-x:auto;padding-top:14px;border-bottom:1px solid var(--line);margin:0 -20px;padding-inline:20px}nav a{flex:none;padding:11px 0}}
+@media(max-width:560px){.months{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 20px}#abstract p{font-size:18px}.try{grid-template-columns:minmax(0,1fr)}
+ .stack thead{display:none}.stack tr{display:block;padding:12px 10px;border-bottom:1px solid var(--line)}.stack th,.stack td{display:block;border:0;padding:3px 0;text-align:left}
+ .stack td[data-l]::before{content:attr(data-l) ": ";color:var(--soft)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{nav,.pick,.try,details{display:none}main{display:block}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><a class="logo" href="../"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2h14v3H1zM1 6.5h9v3H1zM1 11h5v3H1z"/></svg>PageTriage</a><span><a href="../">Try the tool</a><a href="https://github.com/lara-taan/pagetriage">Code</a></span></div>
+<div class="in">
+ <div>
+  <h1>Which fading web pages should an editor review first?</h1>
+  <p>Six monthly tests of a simple rule against a machine learning model, on real Google Search data.</p>
+  <p class="by"><b>Lara Taan</b>, AI Engineering student<br>FlyRank ML internship capstone, December 2026</p>
+ </div>
+ <figure id="squares">
+  <figcaption id="sqcap"><b>Each square is one of the 50 pages on that month's list.</b> Filled means it was still down a month later.</figcaption>
+  <div class="pick" role="group" aria-label="Choose a list"></div>
+  <div class="months" aria-live="polite"></div>
+  <noscript><p>The charts need JavaScript. All numbers are also in <a href="https://github.com/lara-taan/pagetriage/blob/main/results/backtest.json">the results file</a>.</p></noscript>
+ </figure>
+</div></header>
+
+<main>
+<nav aria-label="Sections">
+ <a href="#abstract">Abstract</a><a href="#problem">Problem</a><a href="#data">Data</a><a href="#method">Methodology</a><a href="#results">Results</a><a href="#limits">Limitations</a><a href="#actions">Recommendations</a><a href="#repro">Reproducibility</a><a href="#credit">Data credit</a>
+</nav>
+<article>
+
+<section id="abstract">
+<h2>Abstract</h2>
+<p>FlyRank looks after content for many websites, and pages that once did well in Google can quietly lose their clicks, so I asked which way of choosing 50 pages a month for a human review stays reliable from one month to the next. I used the FlyRank internship dataset, with 78.8 million daily rows of pseudonymized Google Search data, and made a new list at the end of each month from December 2025 to May 2026. I compared a simple rule with two simpler lists and a random forest model, tested the model only on later months and on clients it had never seen, and wrote my plan for the final test before I opened its answers. In six months, 80% to 98% of the rule's top 50 pages were still down a month later, against 29% to 65% for a random pick, and the model did not beat the rule in the final test. For a content team like FlyRank's, this means a rule that anyone can read is a good starting point for the monthly review list, but it only finds pages that have already faded, and it does not show that refreshing them brings the clicks back.</p>
+</section>
+
+<section id="problem">
+<h2>1. The problem: thousands of pages, 50 reviews</h2>
+<p>FlyRank writes and publishes content for its clients' websites, then follows how it does in Google Search. A page can do well for months and then quietly fade: Google shows it less, or fewer people click. Many teams notice too late.</p>
+<p>So the everyday question is simple: <b>out of thousands of pages, which ones should a person look at first?</b></p>
+<p>Imagine 400 of 3,000 articles got fewer clicks this month, and there is time to review 50. Some of the 400 just had a quiet week and will recover by themselves. Others have really faded. If you pick badly, you spend the month on pages that were fine.</p>
+<p>There are many ways to make that list, and one can look great in April and be useless in May. So I didn't ask which list wins once. I asked:</p>
+<p class="def"><b>Which way of choosing pages to review stays reliable from one month to the next?</b></p>
+<h3>What my results mean for this problem</h3>
+<ul>
+<li><b>Start with the simple rule.</b> It held up in all six months, and an editor can see why each page is on the list. My model did not beat it in the final test.</li>
+<li><b>Look at where the pages come from.</b> A list can score 98% and still take 49 of its 50 pages from one client. That doesn't help a team that looks after many websites.</li>
+<li><b>Check before rewriting.</b> Some pages need a technical check, some a better title, and some nothing at all.</li>
+</ul>
+<p>The list only decides what a person looks at first. The person decides what to do with each page. I did not test FlyRank's own tools or scores, and 50 reviews a month is my own assumption.</p>
+</section>
+
+<section id="data">
+<h2>2. Data</h2>
+<p>I used the <b>FlyRank ML internship warehouse</b>, build v20260703. It has 78,835,655 rows, one for each page on each day, from 70 clients and 427,292 pages, between January 27, 2025 and June 30, 2026. The client and page names are replaced by codes.</p>
+<p>From it I used two tables: the daily search numbers (clicks, impressions and position) and the content table, only for the date a page was created. My lists cover December 2025 to May 2026. With one month of history before and one month of answers after, I read November 2025 to June 2026.</p>
+<div class="scroll"><table>
+<caption>From all pages to the pages I could test (May 2026)</caption>
+<thead><tr><th>Step</th><th class="n">Pages left</th></tr></thead>
+<tbody>
+<tr><td>All pages in the table</td><td class="n">389,153</td></tr>
+<tr><td>Seen in Google at least once in the month</td><td class="n">237,910</td></tr>
+<tr><td>At least 10 clicks. Below that, one click changes everything</td><td class="n">19,823</td></tr>
+<tr><td>A row for every day, so a missing day can't look like a quiet day</td><td class="n">18,916</td></tr>
+<tr class="me"><th scope="row">Copies removed: the same page saved under many codes</th><td class="n"><b>18,735</b></td></tr>
+</tbody></table></div>
+<p>Depending on the month, this leaves 7,594 to 18,735 pages from 19 to 37 clients.</p>
+<h3>What I left out on purpose</h3>
+<ul>
+<li><b>The "last updated" date.</b> For most pages it is later than the month I study. Using it would mean looking into the future.</li>
+<li><b>Client and page codes.</b> They are names, not information. I only use them to join tables and to split the data.</li>
+<li><b>Visits, engagement and AI traffic.</b> In March, the month I checked, only about 4% of the rows had these numbers.</li>
+<li><b>Search queries.</b> I did not open that table.</li>
+</ul>
+</section>
+
+<section id="method">
+<h2>3. Methodology</h2>
+<h3>What counts as a right pick</h3>
+<p>A page is <b>still down</b> when its clicks per day in the next month are more than 20% below the month of the list. For example, a page with 10 clicks a day in April is still down if May brings fewer than 8 a day.</p>
+<p>My main number is <b>precision at 50</b>: out of the 50 pages at the top of the list, how many were still down? I chose it because 50 is about what an editor can review.</p>
+
+<h3>The rule (my baseline)</h3>
+<p class="def">Keep the pages with <b>35% or less</b> of their month's clicks in the last 15 days. Rank them by <b>missing clicks</b>: what a steady page would have had in those 15 days, minus what it really had.</p>
+<figure>
+ <p class="title">Try the rule on a made-up page</p>
+ <p class="sub">Clicks per day in a 31-day month. This page is an example, not real data.</p>
+ <div class="plot"><svg id="page" height="190" role="img" aria-labelledby="verdict"></svg></div>
+ <div class="try">
+  <label for="a">First 16 days: <b id="av"></b> clicks a day<input id="a" type="range" min="1" max="40" value="20"></label>
+  <label for="b">Last 15 days: <b id="bv"></b> clicks a day<input id="b" type="range" min="0" max="40" value="5"></label>
+ </div>
+ <p id="verdict" aria-live="polite"></p>
+</figure>
+
+<h3>What I compared it with</h3>
+<ul>
+<li><b>Random pick:</b> the share of all pages that were down. Any useful list has to beat it.</li>
+<li><b>Most clicks:</b> the biggest pages first.</li>
+<li><b>Lowest late share:</b> the smallest share of clicks in the last 15 days first. It ignores how big the page is.</li>
+<li><b>My model:</b> a random forest, which builds 300 decision trees and averages their answers. It uses 12 clues: page size (clicks and impressions), click rate, average position, the late share of clicks and of impressions, the last week, the best day, days with clicks, change in position, change from last month, and page age.</li>
+</ul>
+
+<h3>How I kept the test fair</h3>
+<ul>
+<li><b>No future.</b> The clues stop on the last day of the listed month. The model only trains on earlier months.</li>
+<li><b>No familiar clients.</b> Pages of one website often move together. So every client is scored by a model that never saw that client.</li>
+<li><b>Same exam for everyone.</b> All lists rank the same pages and are checked with the same answers.</li>
+<li><b>A planted leak.</b> I once gave the model the answer month on purpose. Its score for the whole list (AUC) jumped from 0.62 to 0.98, so my test does notice when a clue comes from the future.</li>
+</ul>
+<div class="scroll"><table class="stack">
+<caption>What each month was used for</caption>
+<thead><tr><th>List made at the end of</th><th>Checked in</th><th>Role</th></tr></thead>
+<tbody>
+<tr><th scope="row">December</th><td data-l="Checked in">January</td><td>Extra check for the simple lists. The model needs an earlier month to learn from</td></tr>
+<tr><th scope="row">January, February</th><td data-l="Checked in">February, March</td><td>I chose the model here</td></tr>
+<tr><th scope="row">March, April</th><td data-l="Checked in">April, May</td><td>I tested the model here, and chose the rule's 35% limit here</td></tr>
+<tr class="me"><th scope="row">May</th><td data-l="Checked in">June</td><td><b>Final test.</b> Kept closed until everything was fixed</td></tr>
+</tbody></table></div>
+<p>I wrote down what would count as success <a href="https://github.com/lara-taan/flyrank-ml-internship/commit/94ba06faf09da20bd99b12468bbcf6dec9ca75cc">and saved it</a> before I opened June. A list is reliable if it beats a random pick by at least 15 points in every month. The model replaces the rule only if it is clearly ahead in June.</p>
+</section>
+
+<section id="results">
+<h2>4. Results</h2>
+<h3>The rule was the steadiest list</h3>
+<figure>
+ <p class="title">Top 50 pages still down one month later</p>
+ <p class="sub">By the month the list was made</p>
+ <div class="legend" id="legend"></div>
+ <div class="plot" id="lines" tabindex="0" role="img" aria-label="Line chart of precision at 50 for five lists in six months. The numbers are in the table below."><svg height="340"></svg><div id="tip" hidden></div></div>
+ <details><summary>Show the numbers as a table</summary><div class="scroll" id="linetable"></div></details>
+ <figcaption>The rule never fell below 80%. The other two fading lists were better in February and April, but both were weak in January: 72% for the model and 64% for the lowest late share. Taking the biggest pages first stayed close to a random pick.</figcaption>
+</figure>
+<p>By my own test, the rule and the lowest late share are both reliable: they beat a random pick by at least 25 points in all six months. The model did too, by at least 23 points, in the five months I could test it.</p>
+
+<h3>The final test ended in a tie at the top</h3>
+<p>June was a hard month for these websites: 65% of <i>all</i> pages were down. The rule, the lowest late share and the model each got 49 of 50 right. When I redraw the clients at random 1,000 times, the gap between model and rule is usually between −8 and +6 points. So the model did not earn its place, and I keep the rule.</p>
+<p>The same score hides very different lists:</p>
+<div class="scroll"><table class="stack">
+<caption>The top 50 pages of each list in the final test</caption>
+<thead><tr><th>List</th><th class="n">Still down</th><th class="n">Places held by one client</th><th class="n">Typical clicks a month</th><th class="n">Missing clicks</th><th class="n">Whole list (AUC)</th></tr></thead>
+<tbody>
+<tr class="me"><th scope="row">My rule</th><td class="n" data-l="Still down">98%</td><td class="n" data-l="Places held by one client">10</td><td class="n" data-l="Typical clicks a month">166</td><td class="n" data-l="Missing clicks">3,008</td><td class="n" data-l="Whole list (AUC)">0.57</td></tr>
+<tr><th scope="row">My model</th><td class="n" data-l="Still down">98%</td><td class="n" data-l="Places held by one client">49</td><td class="n" data-l="Typical clicks a month">15</td><td class="n" data-l="Missing clicks">370</td><td class="n" data-l="Whole list (AUC)">0.65</td></tr>
+<tr><th scope="row">Lowest late share</th><td class="n" data-l="Still down">98%</td><td class="n" data-l="Places held by one client">49</td><td class="n" data-l="Typical clicks a month">15</td><td class="n" data-l="Missing clicks">362</td><td class="n" data-l="Whole list (AUC)">0.65</td></tr>
+<tr><th scope="row">Most clicks</th><td class="n" data-l="Still down">76%</td><td class="n" data-l="Places held by one client">14</td><td class="n" data-l="Typical clicks a month">759</td><td class="n" data-l="Missing clicks">836</td><td class="n" data-l="Whole list (AUC)">0.54</td></tr>
+<tr><th scope="row">Random pick</th><td class="n" data-l="Still down">65%</td><td class="n" data-l="Places held by one client">–</td><td class="n" data-l="Typical clicks a month">–</td><td class="n" data-l="Missing clicks">–</td><td class="n" data-l="Whole list (AUC)">0.50</td></tr>
+</tbody></table></div>
+<p>49 of the model's 50 pages came from a single client, and most were tiny. The rule's pages came from more places and had about 8 times more clicks missing, so there is more to look at for the same 50 reviews.</p>
+<p>The model does have one advantage. <b>AUC</b> says how often a page that stayed down is ranked above one that didn't, over the whole list (0.50 is a coin flip, 1.00 is perfect). The model's AUC was higher than the rule's in all five months. But in June the lowest late share, which needs no training, was just as good.</p>
+
+<h3>An easy test would have fooled me</h3>
+<p>Many projects split their pages at random. I tried that on purpose with the same model. Pages from the same client and month were then on both sides, like having the exam questions in the homework.</p>
+<div class="scroll"><table>
+<caption>The March list, with an easy test and a fair test</caption>
+<thead><tr><th>Test</th><th class="n">Precision at 50</th><th class="n">AUC</th></tr></thead>
+<tbody>
+<tr><td>Model, random split (easy)</td><td class="n">88%</td><td class="n">0.71</td></tr>
+<tr><td>Model, later month and new clients (fair)</td><td class="n">76%</td><td class="n">0.62</td></tr>
+<tr class="me"><th scope="row">My rule, no training</th><td class="n">82%</td><td class="n">0.57</td></tr>
+</tbody></table></div>
+<p>With the easy test I would have written that my model beats the rule. With the fair test it doesn't.</p>
+</section>
+
+<section id="limits">
+<h2>5. Limitations</h2>
+<ul>
+<li><b>It is not an early warning.</b> In every month, all of the rule's top 50 pages had already dropped when the list was made. For the question "will this page fall even further?", the rule is a coin flip (AUC 0.49 in June).</li>
+<li><b>It doesn't say why a page faded.</b> A season, a technical problem or a competitor can look the same in this data.</li>
+<li><b>I never tested a refresh.</b> Nothing here shows that reviewing or updating a page brings its clicks back.</li>
+<li><b>June was an easy month for these lists.</b> When 65% of all pages are down, a three-way tie at 98% says little about which list is best.</li>
+<li><b>A few clients hold most pages.</b> The three biggest have 54% to 75% of the pages each month. Other websites could give other numbers.</li>
+<li><b>Six months is less than a year.</b> I can't separate a season from a real problem.</li>
+<li><b>Only June was kept closed, and not perfectly.</b> I chose the rule's limit on March and April. I had also read a course example that shows June results for other lists, so I knew that many pages fell that month. I had not seen how my own lists did.</li>
+<li><b>Part of the drop is normal.</b> I pick pages because they had a good start and a bad end. Some of them would look worse the next month by chance.</li>
+</ul>
+</section>
+
+<section id="actions">
+<h2>6. Ranked recommendations</h2>
+<p>"This page faded" does not mean "rewrite this page". So each page on the list gets a type and a first step. The cheap checks come first, and rewriting comes last.</p>
+<p>The May list had 254 pages with at least 10 missing clicks, and 94% of them were still down in June.</p>
+<div class="scroll"><table class="stack">
+<caption>What to do first, in this order</caption>
+<thead><tr><th>What you see</th><th>First step</th><th class="n">Still down, earlier months</th><th class="n">Still down, June</th></tr></thead>
+<tbody>
+<tr><th scope="row">1. The whole site is fading</th><td>Check the site once, not page by page. Look for one shared cause</td><td class="n" data-l="Still down, earlier months">74%</td><td class="n" data-l="Still down, June">100%</td></tr>
+<tr><th scope="row">2. Google almost stopped showing the page</th><td>Check that it opens and is still in Google. New text can't help a page nobody is shown</td><td class="n" data-l="Still down, earlier months">94%</td><td class="n" data-l="Still down, June">100%</td></tr>
+<tr><th scope="row">3. Fewer views and a lower position</th><td>Compare it with the pages now above it. These are the real refresh candidates</td><td class="n" data-l="Still down, earlier months">82%</td><td class="n" data-l="Still down, June">95%</td></tr>
+<tr><th scope="row">4. Fewer views, same position</th><td>Check if people still search for this topic</td><td class="n" data-l="Still down, earlier months">76%</td><td class="n" data-l="Still down, June">95%</td></tr>
+<tr><th scope="row">5. Same views, fewer clicks</th><td>Look at the title and snippet, and change little. These pages came back most often</td><td class="n" data-l="Still down, earlier months">59%</td><td class="n" data-l="Still down, June">86%</td></tr>
+<tr><th scope="row">6. One great day, then normal</th><td>Leave it alone and look again next month</td><td class="n" data-l="Still down, earlier months">94%</td><td class="n" data-l="Still down, June">94%</td></tr>
+</tbody></table></div>
+<p>Step 1 matters most when many pages fall together. In five past cases of a whole site fading, two stayed down and three mostly came back, so rewriting those pages one by one would have been wasted work. Step 5 also fits <a href="https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops">Google's own advice</a> to look at titles and snippets when impressions hold but clicks fall.</p>
+<p><b>One earlier finding did not hold.</b> In the first five months, faded pages settled at their new low level. In June they kept falling, from 35% to 19% of their early clicks. So I would not promise that a faded page has reached the bottom.</p>
+<h3>How I would use it</h3>
+<ul>
+<li>Review the <b>top 50</b> once a month. With my own guesses of 5 to 45 minutes per page, that is about 15 hours.</li>
+<li>Don't rewrite, delete or redirect pages automatically because they are on the list.</li>
+<li>Next, test the refresh itself: from the first 60 pages, review 45 and leave 15 alone, picked at random. Then compare the two groups.</li>
+</ul>
+</section>
+
+<section id="repro">
+<h2>7. Reproducibility</h2>
+<p>All the code is in <a href="https://github.com/lara-taan/pagetriage">the PageTriage repository</a>. The dataset is free but needs an access request on <a href="https://huggingface.co/datasets/FlyRank/internship-warehouse">Hugging Face</a>, so I share the code and the totals, not the data.</p>
+<ul>
+<li><a href="https://github.com/lara-taan/pagetriage/blob/main/src/pagetriage/playbook.py">The rule</a> and <a href="https://github.com/lara-taan/pagetriage/blob/main/src/pagetriage/backtest.py">the six monthly tests</a>, with the model, the easy test and the planted leak</li>
+<li><a href="https://github.com/lara-taan/pagetriage/blob/main/results/backtest.json">Results file</a> with the numbers from the tests</li>
+</ul>
+<pre><code>git clone https://github.com/lara-taan/pagetriage
+cd pagetriage
+pip install -e ".[research]"
+export HF_TOKEN=your_read_token
+pagetriage backtest</code></pre>
+<p>I used Python 3.13, duckdb 2.0.0, pandas 3.1.2 and scikit-learn 1.10.0. Everything random uses seed 42.</p>
+<h3>References</h3>
+<ul>
+<li>Google Search Central, <a href="https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops">Debugging drops in Google Search traffic</a></li>
+<li>Kapoor et al., <a href="https://arxiv.org/abs/2308.07832">REFORMS: Reporting Standards for Machine Learning Based Science</a>. I used its checklist to decide what to report</li>
+<li>FlyRank, <i>The State of AI-Driven SEO in Numbers</i>, March 2026</li>
+</ul>
+</section>
+
+<section id="credit">
+<h2>8. Acknowledgments and data credit</h2>
+<p><b>Built on the FlyRank ML Internship dataset.</b> Thank you to <a href="https://flyrank.ai">FlyRank</a> for the data and the internship.</p>
+</section>
+</article>
+</main>
+
+<script src="paper_data.js"></script>
+<script>
+{
+const P = window.PAPER, S = 'http://www.w3.org/2000/svg', $ = q => document.querySelector(q);
+const LISTS = [['My rule','--rule'],['My model','--model'],['Lowest late share','--late'],['Most clicks','--most'],['Random pick','--ink']];
+const MONTHS = Object.keys(P.precision_at_50['Random pick']);
+const at = (list, m) => P.precision_at_50[list][m], pct = v => v == null ? 'not tested' : Math.round(100 * v) + '%';
+const make = (tag, attrs, parent, text) => { const e = document.createElementNS(S, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; parent.append(e); return e; };
+
+// Figure 1: 50 squares per month
+const squares = list => {
+  $('.months').innerHTML = MONTHS.map(m => {
+    const v = at(list, m), right = v == null ? 0 : Math.round(50 * v);
+    const cells = Array.from({length: 50}, (_, i) => `<rect x="${(i % 5) * 10 + .75}" y="${Math.floor(i / 5) * 10 + .75}" width="7.5" height="7.5" rx="1" ${i < right ? 'fill="#fff"' : `fill="none" stroke="#fff" stroke-opacity="${v == null ? .2 : .55}" stroke-width=".7"`}/>`).join('');
+    return `<div>${m}<svg viewBox="0 0 49 99" aria-hidden="true">${cells}</svg>${v == null ? 'Not tested' : `<b>${right} of 50</b>`}</div>`;
+  }).join('');
+  document.querySelectorAll('.pick button').forEach(b => b.setAttribute('aria-pressed', b.textContent === list));
+};
+for (const [name] of LISTS) { const b = document.createElement('button'); b.type = 'button'; b.textContent = name; b.onclick = () => squares(name); $('.pick').append(b); }
+squares('My rule');
+
+// The rule on a made-up page
+const page = () => {
+  const a = +$('#a').value, b = +$('#b').value, svg = $('#page'), W = svg.clientWidth, H = 190, base = H - 24, top = 40, w = W / 31;
+  const total = 16 * a + 15 * b, share = 15 * b / total, missing = Math.round(total * 15 / 31 - 15 * b);
+  $('#av').textContent = a; $('#bv').textContent = b;
+  svg.replaceChildren(); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  for (let d = 0; d < 31; d++) { const v = d < 16 ? a : b, h = v / top * (base - 8); make('rect', {x: d * w + 1, y: base - h, width: w - 2, height: h, rx: Math.min(2, h / 2), fill: d < 16 ? 'var(--most)' : 'var(--rule)'}, svg); }
+  const steady = base - total / 31 / top * (base - 8);
+  make('line', {x1: 0, x2: W, y1: steady, y2: steady, stroke: 'var(--soft)', 'stroke-width': 1.5, 'stroke-dasharray': '6 4'}, svg);
+  make('text', {x: W, y: steady - 7, 'text-anchor': 'end', style: 'fill:var(--ink)' }, svg, 'Steady page');
+  make('text', {x: 0, y: H - 5}, svg, 'Day 1'); make('text', {x: 16 * w, y: H - 5}, svg, 'Last 15 days');
+  $('#verdict').textContent = `${Math.round(100 * share)}% of the clicks came in the last 15 days. ` + (share <= .35 ? `The page is fading, with ${missing} missing clicks. More missing clicks means a higher place on the list.` : 'That is more than 35%, so the page is not on the list.');
+};
+$('#a').oninput = $('#b').oninput = page;
+
+// Precision by month
+const swatch = (c, dash) => { const i = document.createElement('i'); i.style.borderColor = `var(${c})`; if (dash) i.style.borderTopStyle = 'dashed'; return i; };
+for (const [name, c] of LISTS) { const s = document.createElement('span'); s.append(swatch(c, name === 'Random pick'), name); $('#legend').append(s); }
+let mark, X;
+const lines = () => {
+  const svg = $('#lines svg'), W = svg.clientWidth, H = 340, L = 50, R = 14, T = 12, B = 30, narrow = W < 520;
+  X = i => L + 14 + i * (W - L - R - 28) / 5; const Y = v => T + (1 - v) * (H - T - B);
+  svg.replaceChildren(); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  for (const v of [0, .2, .4, .6, .8, 1]) { make('line', {x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: 'var(--line)'}, svg); make('text', {x: L - 8, y: Y(v) + 5, 'text-anchor': 'end'}, svg, pct(v)); }
+  MONTHS.forEach((m, i) => make('text', {x: X(i), y: H - 6, 'text-anchor': 'middle'}, svg, narrow ? m.slice(0, 3) : m));
+  mark = make('line', {y1: T, y2: H - B, stroke: 'var(--soft)', visibility: 'hidden'}, svg);
+  for (const [name, c] of [...LISTS].reverse()) {
+    const pts = MONTHS.map((m, i) => [i, at(name, m)]).filter(p => p[1] != null);
+    make('path', {d: 'M' + pts.map(([i, v]) => X(i) + ' ' + Y(v)).join('L'), fill: 'none', stroke: `var(${c})`, 'stroke-width': name === 'My rule' ? 3 : 2, 'stroke-linejoin': 'round', ...(name === 'Random pick' && {'stroke-dasharray': '6 4'})}, svg);
+    for (const [i, v] of pts) make('circle', {cx: X(i), cy: Y(v), r: name === 'My rule' ? 5 : 4, fill: `var(${c})`, stroke: 'var(--bg)', 'stroke-width': 2}, svg);
+  }
+};
+const box = $('#lines'), tip = $('#tip'); let now = 5;
+const show = i => {
+  now = i; mark.setAttribute('x1', X(i)); mark.setAttribute('x2', X(i)); mark.setAttribute('visibility', 'visible');
+  tip.replaceChildren(MONTHS[i] + ' list');
+  for (const [name, c] of [...LISTS].sort((p, q) => (at(q[0], MONTHS[i]) ?? -1) - (at(p[0], MONTHS[i]) ?? -1))) { const d = document.createElement('div'), b = document.createElement('b'); b.textContent = pct(at(name, MONTHS[i])); d.append(swatch(c), b, ' ' + name); tip.append(d); }
+  tip.hidden = false; const w = tip.offsetWidth;
+  tip.style.top = '96px'; tip.style.left = (X(i) + 14 + w > box.clientWidth ? Math.max(0, X(i) - w - 14) : X(i) + 14) + 'px';
+};
+const hide = () => { tip.hidden = true; mark.setAttribute('visibility', 'hidden'); };
+box.addEventListener('pointermove', e => { const x = e.clientX - box.getBoundingClientRect().left; show(MONTHS.reduce((best, _, i) => Math.abs(X(i) - x) < Math.abs(X(best) - x) ? i : best, 0)); });
+box.addEventListener('pointerleave', hide); box.addEventListener('blur', hide); box.addEventListener('focus', () => show(now));
+box.addEventListener('keydown', e => { const step = {ArrowLeft: -1, ArrowRight: 1}[e.key]; if (step) { e.preventDefault(); show(Math.min(5, Math.max(0, now + step))); } });
+$('#linetable').innerHTML = `<table><thead><tr><th>List</th>${MONTHS.map(m => `<th class="n">${m.slice(0, 3)}</th>`).join('')}</tr></thead><tbody>${LISTS.map(([n]) => `<tr><th scope="row">${n}</th>${MONTHS.map(m => `<td class="n">${at(n, m) == null ? '–' : pct(at(n, m))}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+new ResizeObserver(() => { page(); lines(); hide(); }).observe($('article'));
+}
+</script>
+</body>
+</html>

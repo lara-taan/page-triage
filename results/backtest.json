@@ -1,0 +1,602 @@
+{
+  "months": [
+    "2025-12",
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05"
+  ],
+  "pages_after_each_filter": {
+    "2025-12": {
+      "all pages": 254621,
+      "seen in Google at least once": 109639,
+      "10 or more clicks": 7679,
+      "a row for every day": 7595,
+      "copies removed": 7594
+    },
+    "2026-01": {
+      "all pages": 261984,
+      "seen in Google at least once": 121544,
+      "10 or more clicks": 9383,
+      "a row for every day": 9223,
+      "copies removed": 9222
+    },
+    "2026-02": {
+      "all pages": 321546,
+      "seen in Google at least once": 153559,
+      "10 or more clicks": 13408,
+      "a row for every day": 12098,
+      "copies removed": 11266
+    },
+    "2026-03": {
+      "all pages": 331437,
+      "seen in Google at least once": 176738,
+      "10 or more clicks": 17926,
+      "a row for every day": 17085,
+      "copies removed": 16253
+    },
+    "2026-04": {
+      "all pages": 362172,
+      "seen in Google at least once": 194760,
+      "10 or more clicks": 16852,
+      "a row for every day": 16078,
+      "copies removed": 15246
+    },
+    "2026-05": {
+      "all pages": 389153,
+      "seen in Google at least once": 237910,
+      "10 or more clicks": 19823,
+      "a row for every day": 18916,
+      "copies removed": 18735
+    }
+  },
+  "sites": {
+    "2025-12": 23,
+    "2026-01": 21,
+    "2026-02": 19,
+    "2026-03": 28,
+    "2026-04": 33,
+    "2026-05": 37
+  },
+  "precision_at_50": {
+    "Random pick": {
+      "2025-12": 0.315,
+      "2026-01": 0.286,
+      "2026-02": 0.422,
+      "2026-03": 0.53,
+      "2026-04": 0.427,
+      "2026-05": 0.651
+    },
+    "Most clicks": {
+      "2025-12": 0.36,
+      "2026-01": 0.4,
+      "2026-02": 0.5,
+      "2026-03": 0.46,
+      "2026-04": 0.36,
+      "2026-05": 0.76
+    },
+    "The rule": {
+      "2025-12": 0.92,
+      "2026-01": 0.82,
+      "2026-02": 0.82,
+      "2026-03": 0.82,
+      "2026-04": 0.8,
+      "2026-05": 0.98
+    },
+    "Lowest late share": {
+      "2025-12": 0.88,
+      "2026-01": 0.64,
+      "2026-02": 0.9,
+      "2026-03": 0.78,
+      "2026-04": 0.98,
+      "2026-05": 0.98
+    },
+    "The model": {
+      "2025-12": null,
+      "2026-01": 0.72,
+      "2026-02": 0.9,
+      "2026-03": 0.76,
+      "2026-04": 0.98,
+      "2026-05": 0.98
+    }
+  },
+  "smallest_lead_over_random_points": {
+    "Most clicks": {
+      "points": -7.0
+    },
+    "The rule": {
+      "points": 29.0
+    },
+    "Lowest late share": {
+      "points": 25.0
+    },
+    "The model": {
+      "points": 23.0
+    }
+  },
+  "all_measures": {
+    "2025-12": {
+      "Random pick": {
+        "precision@50": 0.315,
+        "precision@500": 0.315,
+        "AUC": 0.5,
+        "precision@50 without its biggest site": null,
+        "places of its biggest site": null,
+        "typical clicks": null,
+        "missing clicks": null
+      },
+      "Most clicks": {
+        "precision@50": 0.36,
+        "precision@500": 0.262,
+        "AUC": 0.452,
+        "precision@50 without its biggest site": 0.26,
+        "places of its biggest site": 16.0,
+        "typical clicks": 493.5,
+        "missing clicks": 906.4
+      },
+      "The rule": {
+        "precision@50": 0.92,
+        "precision@500": 0.702,
+        "AUC": 0.642,
+        "precision@50 without its biggest site": 0.96,
+        "places of its biggest site": 27.0,
+        "typical clicks": 169.5,
+        "missing clicks": 3690.6
+      },
+      "Lowest late share": {
+        "precision@50": 0.88,
+        "precision@500": 0.802,
+        "AUC": 0.657,
+        "precision@50 without its biggest site": 0.66,
+        "places of its biggest site": 35.0,
+        "typical clicks": 13.0,
+        "missing clicks": 453.0
+      }
+    },
+    "2026-01": {
+      "Random pick": {
+        "precision@50": 0.286,
+        "precision@500": 0.286,
+        "AUC": 0.5,
+        "precision@50 without its biggest site": null,
+        "places of its biggest site": null,
+        "typical clicks": null,
+        "missing clicks": null
+      },
+      "Most clicks": {
+        "precision@50": 0.4,
+        "precision@500": 0.318,
+        "AUC": 0.497,
+        "precision@50 without its biggest site": 0.5,
+        "places of its biggest site": 21.0,
+        "typical clicks": 632.5,
+        "missing clicks": 396.4
+      },
+      "The rule": {
+        "precision@50": 0.82,
+        "precision@500": 0.552,
+        "AUC": 0.552,
+        "precision@50 without its biggest site": 0.72,
+        "places of its biggest site": 16.0,
+        "typical clicks": 114.5,
+        "missing clicks": 1776.2
+      },
+      "Lowest late share": {
+        "precision@50": 0.64,
+        "precision@500": 0.518,
+        "AUC": 0.587,
+        "precision@50 without its biggest site": 0.62,
+        "places of its biggest site": 11.0,
+        "typical clicks": 12.0,
+        "missing clicks": 475.6
+      },
+      "The model": {
+        "precision@50": 0.72,
+        "precision@500": 0.534,
+        "AUC": 0.597,
+        "precision@50 without its biggest site": 0.7,
+        "places of its biggest site": 20.0,
+        "typical clicks": 27.0,
+        "missing clicks": 618.0
+      }
+    },
+    "2026-02": {
+      "Random pick": {
+        "precision@50": 0.422,
+        "precision@500": 0.422,
+        "AUC": 0.5,
+        "precision@50 without its biggest site": null,
+        "places of its biggest site": null,
+        "typical clicks": null,
+        "missing clicks": null
+      },
+      "Most clicks": {
+        "precision@50": 0.5,
+        "precision@500": 0.434,
+        "AUC": 0.491,
+        "precision@50 without its biggest site": 0.5,
+        "places of its biggest site": 25.0,
+        "typical clicks": 575.5,
+        "missing clicks": 608.4
+      },
+      "The rule": {
+        "precision@50": 0.82,
+        "precision@500": 0.602,
+        "AUC": 0.521,
+        "precision@50 without its biggest site": 0.76,
+        "places of its biggest site": 31.0,
+        "typical clicks": 87.5,
+        "missing clicks": 2173.7
+      },
+      "Lowest late share": {
+        "precision@50": 0.9,
+        "precision@500": 0.6,
+        "AUC": 0.55,
+        "precision@50 without its biggest site": 0.7,
+        "places of its biggest site": 33.0,
+        "typical clicks": 21.0,
+        "missing clicks": 849.8
+      },
+      "The model": {
+        "precision@50": 0.9,
+        "precision@500": 0.704,
+        "AUC": 0.617,
+        "precision@50 without its biggest site": 0.76,
+        "places of its biggest site": 39.0,
+        "typical clicks": 28.0,
+        "missing clicks": 1014.4
+      }
+    },
+    "2026-03": {
+      "Random pick": {
+        "precision@50": 0.53,
+        "precision@500": 0.53,
+        "AUC": 0.5,
+        "precision@50 without its biggest site": null,
+        "places of its biggest site": null,
+        "typical clicks": null,
+        "missing clicks": null
+      },
+      "Most clicks": {
+        "precision@50": 0.46,
+        "precision@500": 0.342,
+        "AUC": 0.441,
+        "precision@50 without its biggest site": 0.36,
+        "places of its biggest site": 17.0,
+        "typical clicks": 707.5,
+        "missing clicks": 83.1
+      },
+      "The rule": {
+        "precision@50": 0.82,
+        "precision@500": 0.76,
+        "AUC": 0.567,
+        "precision@50 without its biggest site": 0.72,
+        "places of its biggest site": 14.0,
+        "typical clicks": 170.5,
+        "missing clicks": 2571.6
+      },
+      "Lowest late share": {
+        "precision@50": 0.78,
+        "precision@500": 0.79,
+        "AUC": 0.595,
+        "precision@50 without its biggest site": 0.72,
+        "places of its biggest site": 11.0,
+        "typical clicks": 13.0,
+        "missing clicks": 479.6
+      },
+      "The model": {
+        "precision@50": 0.76,
+        "precision@500": 0.768,
+        "AUC": 0.619,
+        "precision@50 without its biggest site": 0.68,
+        "places of its biggest site": 21.0,
+        "typical clicks": 30.0,
+        "missing clicks": 1030.2
+      }
+    },
+    "2026-04": {
+      "Random pick": {
+        "precision@50": 0.427,
+        "precision@500": 0.427,
+        "AUC": 0.5,
+        "precision@50 without its biggest site": null,
+        "places of its biggest site": null,
+        "typical clicks": null,
+        "missing clicks": null
+      },
+      "Most clicks": {
+        "precision@50": 0.36,
+        "precision@500": 0.376,
+        "AUC": 0.466,
+        "precision@50 without its biggest site": 0.34,
+        "places of its biggest site": 15.0,
+        "typical clicks": 750.0,
+        "missing clicks": 111.0
+      },
+      "The rule": {
+        "precision@50": 0.8,
+        "precision@500": 0.71,
+        "AUC": 0.545,
+        "precision@50 without its biggest site": 0.78,
+        "places of its biggest site": 13.0,
+        "typical clicks": 107.0,
+        "missing clicks": 1996.5
+      },
+      "Lowest late share": {
+        "precision@50": 0.98,
+        "precision@500": 0.736,
+        "AUC": 0.576,
+        "precision@50 without its biggest site": 0.94,
+        "places of its biggest site": 21.0,
+        "typical clicks": 14.5,
+        "missing clicks": 756.0
+      },
+      "The model": {
+        "precision@50": 0.98,
+        "precision@500": 0.764,
+        "AUC": 0.604,
+        "precision@50 without its biggest site": 0.9,
+        "places of its biggest site": 34.0,
+        "typical clicks": 23.5,
+        "missing clicks": 751.0
+      }
+    },
+    "2026-05": {
+      "Random pick": {
+        "precision@50": 0.651,
+        "precision@500": 0.651,
+        "AUC": 0.5,
+        "precision@50 without its biggest site": null,
+        "places of its biggest site": null,
+        "typical clicks": null,
+        "missing clicks": null
+      },
+      "Most clicks": {
+        "precision@50": 0.76,
+        "precision@500": 0.712,
+        "AUC": 0.538,
+        "precision@50 without its biggest site": 0.7,
+        "places of its biggest site": 14.0,
+        "typical clicks": 758.5,
+        "missing clicks": 836.1
+      },
+      "The rule": {
+        "precision@50": 0.98,
+        "precision@500": 0.926,
+        "AUC": 0.571,
+        "precision@50 without its biggest site": 0.98,
+        "places of its biggest site": 10.0,
+        "typical clicks": 165.5,
+        "missing clicks": 3007.6
+      },
+      "Lowest late share": {
+        "precision@50": 0.98,
+        "precision@500": 0.984,
+        "AUC": 0.655,
+        "precision@50 without its biggest site": 0.86,
+        "places of its biggest site": 49.0,
+        "typical clicks": 15.0,
+        "missing clicks": 362.3
+      },
+      "The model": {
+        "precision@50": 0.98,
+        "precision@500": 0.998,
+        "AUC": 0.653,
+        "precision@50 without its biggest site": 0.98,
+        "places of its biggest site": 49.0,
+        "typical clicks": 15.0,
+        "missing clicks": 369.6
+      }
+    }
+  },
+  "final_test_gap_ranges_points": {
+    "Most clicks minus Random pick": {
+      "low": -3.8,
+      "high": 20.2
+    },
+    "The rule minus Random pick": {
+      "low": 26.5,
+      "high": 42.9
+    },
+    "Lowest late share minus Random pick": {
+      "low": 11.5,
+      "high": 43.2
+    },
+    "The model minus Random pick": {
+      "low": 21.3,
+      "high": 45.5
+    },
+    "The model minus The rule": {
+      "low": -8.0,
+      "high": 6.0
+    },
+    "Lowest late share minus The rule": {
+      "low": -20.0,
+      "high": 4.0
+    }
+  },
+  "easy_and_fair_test": {
+    "2026-03": {
+      "Random split (easy)": {
+        "precision@50": 0.88,
+        "AUC": 0.708
+      },
+      "Earlier months and other sites (fair)": {
+        "precision@50": 0.76,
+        "AUC": 0.619
+      },
+      "Fair split with a planted leak": {
+        "precision@50": 1.0,
+        "AUC": 0.982
+      },
+      "The rule, no training": {
+        "precision@50": 0.82,
+        "AUC": 0.567
+      }
+    },
+    "2026-04": {
+      "Random split (easy)": {
+        "precision@50": 1.0,
+        "AUC": 0.669
+      },
+      "Earlier months and other sites (fair)": {
+        "precision@50": 0.98,
+        "AUC": 0.604
+      },
+      "Fair split with a planted leak": {
+        "precision@50": 1.0,
+        "AUC": 0.985
+      },
+      "The rule, no training": {
+        "precision@50": 0.8,
+        "AUC": 0.545
+      }
+    }
+  },
+  "auc_for_falling_further": {
+    "2025-12": {
+      "Most clicks": {
+        "auc": 0.415
+      },
+      "The rule": {
+        "auc": 0.521
+      },
+      "Lowest late share": {
+        "auc": 0.399
+      }
+    },
+    "2026-01": {
+      "Most clicks": {
+        "auc": 0.433
+      },
+      "The rule": {
+        "auc": 0.49
+      },
+      "Lowest late share": {
+        "auc": 0.365
+      },
+      "The model": {
+        "auc": 0.579
+      }
+    },
+    "2026-02": {
+      "Most clicks": {
+        "auc": 0.427
+      },
+      "The rule": {
+        "auc": 0.494
+      },
+      "Lowest late share": {
+        "auc": 0.353
+      },
+      "The model": {
+        "auc": 0.546
+      }
+    },
+    "2026-03": {
+      "Most clicks": {
+        "auc": 0.414
+      },
+      "The rule": {
+        "auc": 0.488
+      },
+      "Lowest late share": {
+        "auc": 0.392
+      },
+      "The model": {
+        "auc": 0.516
+      }
+    },
+    "2026-04": {
+      "Most clicks": {
+        "auc": 0.425
+      },
+      "The rule": {
+        "auc": 0.488
+      },
+      "Lowest late share": {
+        "auc": 0.352
+      },
+      "The model": {
+        "auc": 0.499
+      }
+    },
+    "2026-05": {
+      "Most clicks": {
+        "auc": 0.502
+      },
+      "The rule": {
+        "auc": 0.493
+      },
+      "Lowest late share": {
+        "auc": 0.469
+      },
+      "The model": {
+        "auc": 0.566
+      }
+    }
+  },
+  "page_types": {
+    "five earlier months": {
+      "Whole site fading": {
+        "pages": 355.0,
+        "still down": 0.738
+      },
+      "Nearly gone": {
+        "pages": 48.0,
+        "still down": 0.938
+      },
+      "One-day spike": {
+        "pages": 63.0,
+        "still down": 0.937
+      },
+      "Losing its place": {
+        "pages": 110.0,
+        "still down": 0.818
+      },
+      "Shown less": {
+        "pages": 363.0,
+        "still down": 0.763
+      },
+      "Shown but not clicked": {
+        "pages": 232.0,
+        "still down": 0.595
+      },
+      "All listed pages": {
+        "pages": 1171.0,
+        "still down": 0.744
+      }
+    },
+    "final test": {
+      "Whole site fading": {
+        "pages": 17.0,
+        "still down": 1.0
+      },
+      "Nearly gone": {
+        "pages": 20.0,
+        "still down": 1.0
+      },
+      "One-day spike": {
+        "pages": 17.0,
+        "still down": 0.941
+      },
+      "Losing its place": {
+        "pages": 62.0,
+        "still down": 0.952
+      },
+      "Shown less": {
+        "pages": 82.0,
+        "still down": 0.951
+      },
+      "Shown but not clicked": {
+        "pages": 56.0,
+        "still down": 0.857
+      },
+      "All listed pages": {
+        "pages": 254.0,
+        "still down": 0.937
+      }
+    }
+  }
+}

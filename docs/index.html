@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PageTriage: which fading web pages should you review first?</title>
+<meta name="description" content="Load your Search Console data and get a ranked list of the pages that are losing Google clicks, with a reason and a first step for each one. Runs in your browser.">
+<meta name="author" content="Lara Taan">
+<meta property="og:title" content="PageTriage">
+<meta property="og:description" content="Which fading web pages should you review first? A ranked list with a reason and a first step for each page.">
+<link rel="icon" href="images/icon.svg">
+<meta property="og:image" content="https://lara-taan.github.io/pagetriage/images/banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="./"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2h14v3H1zM1 6.5h9v3H1zM1 11h5v3H1z"/></svg>PageTriage</a>
+    <nav aria-label="Main"><a href="#trust">Does it work?</a><a href="paper/">Research paper</a><a href="https://github.com/lara-taan/pagetriage">Code</a></nav>
+  </div>
+  <div class="hero">
+    <div>
+      <h1>Which fading pages should you review first?</h1>
+      <p>PageTriage finds the pages that lost their Google clicks during a month. It puts the biggest losses first and tells you what to check on each one.</p>
+      <div class="buttons">
+        <button type="button" id="open" class="main">Open your CSV</button>
+        <button type="button" id="help" aria-expanded="false" aria-controls="format">What file do I need?</button>
+        <input type="file" id="file" accept=".csv,text/csv" hidden>
+      </div>
+    </div>
+    <figure class="triage">
+      <div id="squares" aria-hidden="true"></div>
+      <figcaption aria-live="polite"><span><i class="now"></i><b id="nnow"></b> to review now</span><span><i class="fade"></i><b id="nfade"></b> more faded</span><span><i></i><b id="nfine"></b> can wait</span><span id="each"></span></figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+<section class="tool" aria-label="Review list">
+  <div id="format" hidden>
+    <p>A CSV with <b>one row for each page and day</b>, covering at least one full month:</p>
+    <pre>page,date,clicks,impressions,position
+https://my-site.com/soup,2026-05-01,14,320,4.2</pre>
+    <p>The normal export button in Search Console gives you pages or dates, but not both together. To get both, use the Search Console API, its BigQuery export, or a Sheets add-on that can group by page and date.</p>
+    <p>Your file is read inside your browser. It isn't uploaded or saved anywhere.</p>
+  </div>
+  <p id="error" role="alert" hidden></p>
+
+  <div class="source"><p id="source" aria-live="polite"></p><button type="button" id="example" hidden>Back to the example</button></div>
+
+  <div class="controls">
+    <label>Month <select id="month"></select></label>
+    <label>Website <select id="site"></select></label>
+    <label class="slide"><span>Pages I can review: <b id="topn"></b></span><input type="range" id="top" min="5" max="50" step="5" value="10"></label>
+  </div>
+
+  <p id="summary" aria-live="polite"></p>
+
+  <div class="work">
+    <div class="list">
+      <div class="head" aria-hidden="true"><span>Page</span><span>Clicks each day</span><span>Missing clicks</span></div>
+      <ol id="list"></ol>
+      <button type="button" id="download">Download this list</button>
+    </div>
+    <div id="detail" tabindex="-1" aria-label="Selected page"></div>
+  </div>
+</section>
+
+<section id="trust">
+  <h2>Does it work?</h2>
+  <div class="two">
+    <div>
+      <p>I tested the rule on real, pseudonymized Google Search data. For six months in a row, I made the list on the last day of the month and checked it one month later.</p>
+      <p><b>40 to 49 of its top 50 pages were still down</b> every time. With a random pick, it would have been 14 to 33.</p>
+      <p>A machine learning model did not beat the rule in the final test, so PageTriage uses the rule. You can also see why every page is on the list. <a href="paper/">Read the paper</a></p>
+    </div>
+    <figure>
+      <p class="title">Top 50 pages still down one month later</p>
+      <div class="legend" id="legend"></div>
+      <div class="plot" id="lines" tabindex="0" role="img" aria-label="Line chart. The numbers are in the table below."><svg height="260"></svg><div id="tip" hidden></div></div>
+      <details><summary>Show the numbers as a table</summary><div class="scroll" id="linetable"></div></details>
+    </figure>
+  </div>
+</section>
+
+<section class="two">
+  <div>
+    <h2>How the rule works</h2>
+    <p>A page is <b>fading</b> when 35% or less of its month's clicks came in the last 15 days. A steady page has about 50%.</p>
+    <p>Pages are ranked by <b>missing clicks</b>: what a steady page would have had in those 15 days, minus what this page really had. A page with 310 clicks in May should have about 150 of them in the last 15 days. If it only had 50, it is missing 100.</p>
+  </div>
+  <div>
+    <h2>What it can't tell you</h2>
+    <ul>
+      <li>It finds pages that <b>have already faded</b>. It doesn't warn you before a page falls.</li>
+      <li>It doesn't know <b>why</b> a page faded. A season and a broken page can look the same.</li>
+      <li>I never tested if refreshing a page brings its clicks back. A person should decide.</li>
+      <li>Pages with fewer than 10 clicks in the month are left out.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Made by <a href="https://github.com/lara-taan">Lara Taan</a>. The tests are built on the <a href="https://huggingface.co/datasets/FlyRank/internship-warehouse">FlyRank ML Internship dataset</a>. Thank you to <a href="https://flyrank.ai">FlyRank</a> for the data. The websites in the example are made up.</p>
+</footer>
+
+<script src="js/engine.js"></script>
+<script src="js/sample.js"></script>
+<script src="js/results.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
