@@ -189,4 +189,4 @@ pagetriage backtest --out my-results
 
 The research uses the pseudonymized [FlyRank ML Internship dataset](https://huggingface.co/datasets/FlyRank/internship-warehouse), provided by [FlyRank](https://flyrank.ai). Its terms prohibit redistribution, so this repository contains only code and aggregate results. No client, page or query is identified.
 
-Code is available under the [MIT License](LICENSE), and IBM Plex under the [SIL Open Font License](docs/fonts/LICENSE.txt).
+Code is available under the [MIT License](LICENSE), and the fonts ([IBM Plex](docs/fonts/LICENSE-IBM-Plex.txt) and [STIX Two](docs/fonts/LICENSE-STIX-Two.txt)) under the SIL Open Font License.
